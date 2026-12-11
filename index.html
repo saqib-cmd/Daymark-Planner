@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Daymark — Personal Planner</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">D</span><span>daymark</span></div>
+      <p class="side-label">WORKSPACE</p>
+      <button class="nav-item active" data-view="today">◷ <span>Today</span></button>
+      <button class="nav-item" data-view="tasks">▤ <span>All tasks</span></button>
+      <button class="nav-item" data-view="habits">✳ <span>Habits</span></button>
+      <button class="nav-item" data-view="progress">▥ <span>Progress</span></button>
+      <div class="side-bottom"><span class="status-dot"></span> Your data is saved on this device</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow" id="dateLabel">YOUR DAY</div><h1 id="pageTitle">Today</h1></div>
+        <button class="avatar" title="Personal workspace">S</button>
+      </header>
+
+      <section id="todayView" class="view active">
+        <div class="welcome-row">
+          <div><h2 id="greeting">Make today count.</h2><p class="muted">A clear plan makes the next step easier.</p></div>
+          <input id="selectedDate" type="date" aria-label="Choose date">
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">TASKS DONE</span><strong id="todayDone">0/0</strong><span class="stat-foot">Today's progress</span></article>
+          <article class="stat-card"><span class="stat-label">HABITS CHECKED</span><strong id="habitDone">0/0</strong><span class="stat-foot">Daily consistency</span></article>
+          <article class="stat-card"><span class="stat-label">OPEN PRIORITIES</span><strong id="priorityCount">0</strong><span class="stat-foot">High-priority tasks</span></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-head"><div><span class="eyebrow">YOUR FOCUS</span><h3>Today's tasks</h3></div><button class="text-button" data-open="tasks">View all →</button></div>
+            <form id="quickTaskForm" class="quick-add"><input id="quickTaskInput" placeholder="Add a task for today..." maxlength="100" required><button class="primary-btn">Add task</button></form>
+            <div id="todayTasks" class="task-list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><div><span class="eyebrow">SMALL STEPS, OFTEN</span><h3>Daily habits</h3></div><button class="text-button" data-open="habits">Manage →</button></div>
+            <div id="todayHabits" class="habit-list"></div>
+            <form id="quickHabitForm" class="inline-add"><input id="quickHabitInput" placeholder="Add a habit..." maxlength="60" required><button aria-label="Add habit">+</button></form>
+          </section>
+        </div>
+        <section class="panel assistant-panel">
+          <div class="assistant-icon">✦</div>
+          <div class="assistant-copy"><span class="eyebrow">PLANNER ASSISTANT</span><h3>Plan with a little help</h3><p class="muted">Try: “Add revise biology to today's tasks” or use the microphone. AI provider connection will be added in a later step; this starter version handles a few basic commands on-device.</p>
+          <form id="assistantForm" class="assistant-form"><input id="assistantInput" placeholder="Tell your planner what to do..." maxlength="180"><button type="button" id="voiceBtn" class="secondary-btn" title="Voice input">🎙</button><button class="primary-btn">Send</button></form><p id="assistantReply" class="assistant-reply" aria-live="polite"></p></div>
+        </section>
+      </section>
+
+      <section id="tasksView" class="view">
+        <div class="section-intro"><div><h2>All tasks</h2><p class="muted">Capture it, prioritize it, then take the next step.</p></div></div>
+        <form id="taskForm" class="panel form-grid">
+          <input id="taskTitle" placeholder="What needs to get done?" maxlength="100" required>
+          <input id="taskDate" type="date" required>
+          <select id="taskPriority"><option value="normal">Normal priority</option><option value="high">High priority</option><option value="low">Low priority</option></select>
+          <input id="taskCategory" placeholder="Category (e.g. Study)" maxlength="30">
+          <button class="primary-btn">Create task</button>
+        </form>
+        <div class="filter-row"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="open">To do</button><button class="filter" data-filter="done">Completed</button></div>
+        <div id="allTasks" class="panel task-list"></div>
+      </section>
+
+      <section id="habitsView" class="view">
+        <div class="section-intro"><div><h2>Habit tracker</h2><p class="muted">Consistency is built one check-in at a time.</p></div></div>
+        <form id="habitForm" class="panel quick-add"><input id="habitTitle" placeholder="Name a habit (e.g. Read 20 minutes)" maxlength="60" required><button class="primary-btn">Add habit</button></form>
+        <div id="allHabits" class="habit-cards"></div>
+      </section>
+
+      <section id="progressView" class="view">
+        <div class="section-intro"><div><h2>Your progress</h2><p class="muted">A simple view of the work you've put in.</p></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">TASKS COMPLETED</span><strong id="totalDone">0</strong><span class="stat-foot">All time</span></article>
+          <article class="stat-card"><span class="stat-label">ACTIVE HABITS</span><strong id="activeHabits">0</strong><span class="stat-foot">Currently tracking</span></article>
+          <article class="stat-card"><span class="stat-label">CHECK-INS THIS WEEK</span><strong id="weekChecks">0</strong><span class="stat-foot">Across all habits</span></article>
+        </div>
+        <section class="panel"><div class="panel-head"><div><span class="eyebrow">DATA & PRIVACY</span><h3>Your planner data</h3></div></div><p class="muted">Your information is stored in this browser on this device. It is not automatically synced to another device yet.</p><div class="button-row"><button id="exportBtn" class="secondary-btn">Export backup</button><label class="secondary-btn file-label">Import backup<input id="importFile" type="file" accept="application/json" hidden></label><button id="clearBtn" class="danger-btn">Clear all data</button></div></section>
+      </section>
+      <footer>DAYMARK · A personal workspace · <span id="year"></span></footer>
+    </main>
+  </div>
+  <nav class="mobile-nav">
+    <button class="active" data-view="today">◷<small>Today</small></button><button data-view="tasks">▤<small>Tasks</small></button><button data-view="habits">✳<small>Habits</small></button><button data-view="progress">▥<small>Progress</small></button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>
